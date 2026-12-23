@@ -1,72 +1,55 @@
 # Exam Seat Arrangement
 
-## Overview
+[Project website](https://exam-seat-arrangement.onrender.com/)
 
-The application helps in arranging seats for students taking exams, ensuring that no two students with the same subject are seated nearby removing malpractice, and optimally arranging the seats for the students
+Import student lists and timetables, select available classrooms and generate seating plans by exam date. Administrators can review the assignments and students can look up a seat using a roll number. The placement logic aims to separate students taking the same subject. Check each plan before relying on it.
 
-You can access the live demo of the application [here](https://exam-seat-arrangement.onrender.com/).
+## Run locally
 
-## Features
+Use Python 3.9 in an isolated environment for the older pandas pin, plus a local MongoDB server. Flask renders the HTML and Bootstrap templates. PyMongo handles records and pandas with openpyxl reads Excel workbooks.
 
-- Generate seating arrangements for exams.
-- Choose the corresponding classes to be seated
-- Prevent students with the same subject from sitting close to each other.
-- Choose the particular year or branch. Upload timetable, student details
-- Reset data, including student information and seating arrangements.
+```sh
+git clone https://github.com/afreenpoly/Exam-Seat-Arrangement.git
+cd Exam-Seat-Arrangement
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt "numpy<2"
+```
 
-## Technologies Used
-- Python
-- Flask
-- MongoDB
-- HTML
-- CSS
-- Bootstrap
+On Windows, create the environment with `py -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
+
+### Configure your working copy
+
+In [app.py](app.py), replace the machine-specific upload path and the hosted MongoDB URI assignments with these local settings. Keep them before any code that uses them.
+
+```python
+app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "uploads")
+MONGO_URI = "mongodb://127.0.0.1:27017/"
+```
+
+The original URI uses `MONGO_PASSWORD` with a specific remote host. Use an isolated database for this exercise. The app opens `Studetails`, stores credentials directly and includes reset routes that remove data. Use fictional people and a disposable password.
+
+Start Flask from the root so it can find `static/dates.txt` and `uploads/`.
+
+```sh
+python -m flask --app app run --host 127.0.0.1
+```
+
+## Generate a sample plan
+
+1. Open [Admin login](http://127.0.0.1:5000/admin/login) and register a test administrator.
+2. Use the formats in [Student Data](Student%20Data) and [Student Timetable](Student%20Timetable) to make small test workbooks. Preserve the column headings and sheet names.
+3. Upload the relevant years, select rooms and generate the seating plan. Check the date and class lists under [View seating](http://127.0.0.1:5000/viewseating).
+4. Try a test roll number on the [student page](http://127.0.0.1:5000/student). The app also writes seating files under `static/`. Keep this instance private.
 
 ## Screenshots
-   
-### Admin Page
-![Admin Page](./Screenshots/admin1.png)
 
-### Student Details
-![Student Details](./Screenshots/studetails.png)
+![Admin page](Screenshots/admin1.png)
 
-More screenshots in screenshots folder
+![Student details](Screenshots/studetails.png)
 
-
-## Usage
-
-To use the Exam Seat Arrangement web application, follow these steps:
-
-1. Clone this repository to your local machine.
-
-   ```
-   git clone https://github.com/afreenpoly/exam-seat-arrangement.git
-2. Install the required dependencies.
-   ```
-    pip install -r requirements.txt
-3. Change MongoDB
-   To use your own mongodb Atlas, Copy the string from your Atlas Mongodb ,similar to which i have shown
-   ```
-   mongodb+srv://afreenpoly:<password>@studetails.ebwix9o.mongodb.net/
-   ```
-   Replace the username and password.
-   In this system password is passed as an env variable, therefore create an .env file and set MONGO_PASSWORD as your password
-   ```
-   MONGO_URI = f"mongodb+srv://afreenpoly:{MONGO_PASSWORD}@studetails.ebwix9o.mongodb.net/"
-   ```
-3. Run the Flask application.
-   ```
-    python app.py
-   ```
-   or
-   ```
-    Flask run
-5. Access the web application by navigating to http://localhost:5000 in your web browser.
-6. Follow the on-screen instructions to generate exam seating arrangements, view existing seating plans, and perform other related tasks.
+[More screenshots](Screenshots)
 
 ## License
 
-This project is licensed under the MIT License.
-
-
-
+[MIT](LICENSE)
